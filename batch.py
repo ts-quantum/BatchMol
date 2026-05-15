@@ -1477,7 +1477,7 @@ cov_radii = {
 default_radius = 1.0
 
 # current Version !!!!
-ver_no = "4.3"
+ver_no = "4.4"
 # new:
 # - corrected ESP and Spin Density
 # - adaptive parallelized mode for ESP calculation
@@ -1486,6 +1486,18 @@ ver_no = "4.3"
 # - improved parallelization, requires parallel PySCF
 # - improved iso density calculation
 # - Scalebar for Blender export
+# - non-symmetric ScaleBar
+
+def process_v_limits(ctx, param, value):
+    # fallback to standard value
+    if value == (None, None) or not value:
+        return None
+    # only one value entered, second value is None (nargs=2)
+    if value[1] is None:
+        val = abs(value[0])
+        return (-val, val)
+    # two values entered
+    return (value[0], value[1])
 
 @click.command(context_settings=dict(ignore_unknown_options=True))
 @click.argument('files', nargs=-1) # 'e.g. scan.*.molden'
@@ -1507,8 +1519,12 @@ ver_no = "4.3"
               help='orbital index for mo plot, default "0"')
 @click.option('--spin','-s', type=int, default=0,
               help='alpha or beta spin default "0" = alpha')
-@click.option('--v_max', '-v', type=float, default=None,
-              help='limit for scalebar, v_min=-v_max, default +/-0.15 ESP, +/-1 Spin')
+@click.option('--v_max', '-v', type=(float, None), default=(None, None),
+              callback=process_v_limits,
+              help='Limits for the scalebar. '
+                   'Default: +/-0.15 (esp), +/-1.0 (spin-m). '
+                   'One value sets a symmetric scale (-X to +X). '
+                   'Two values set custom limits (min max, e.g., -v -0.1 0.08).')
 @click.option('--o_mode', '-M', default="pov",
               help='output mode "pov": POV-Ray *.inc (default), "bld": Blender Multi *.glb, "bld-one": Blender OneFile *.glb')
 
@@ -1524,12 +1540,18 @@ def main(files,o_file,obj_name,iso_level, n_pts, padding, type,cmap,orb_index,sp
     if v_max is None:
         if type == "spin-m":
             v_max = 1.0
-            print(f"Notice: No v_max provided. Using {v_max} for Spin-Mapping.")
+            v_min = -1.0
+            print(f"Notice: No v_limits provided. Using symmetrized {v_min} to {v_max} for Spin-Mapping.")
         elif type == "esp": 
             v_max = 0.15
-            print(f"Notice: No v_max provided. Using {v_max} for ESP-Mapping.")
-    v_min = -v_max if v_max is not None else None
-    
+            v_min = -0.15
+            print(f"Notice: No v_limits provided. Using symmetrized {v_min} to {v_max} for ESP-Mapping.")
+        else:
+            v_min, v_max = None, None
+    else:
+        # v_max is not None: v_max is Tupel (v_min, v_max)
+        v_min, v_max = v_max
+
     if iso_level is None:
         if type in ["spin-m", "esp"]:
             iso_level = 0.002
