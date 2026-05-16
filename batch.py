@@ -1519,7 +1519,7 @@ def process_v_limits(ctx, param, value):
               help='orbital index for mo plot, default "0"')
 @click.option('--spin','-s', type=int, default=0,
               help='alpha or beta spin default "0" = alpha')
-@click.option('--v_m', '-v', type=(float, None), default=(None, None),
+@click.option('--v_max', '-v', type=(float, None), default=(None, None),
               callback=process_v_limits,
               help='Limits for the scalebar. '
                    'Default: +/-0.15 (esp), +/-1.0 (spin-m). '
@@ -1528,7 +1528,7 @@ def process_v_limits(ctx, param, value):
 @click.option('--o_mode', '-M', default="pov",
               help='output mode "pov": POV-Ray *.inc (default), "bld": Blender Multi *.glb, "bld-one": Blender OneFile *.glb')
 
-def main(files,o_file,obj_name,iso_level, n_pts, padding, type,cmap,orb_index,spin,v_m,o_mode):
+def main(files,o_file,obj_name,iso_level, n_pts, padding, type,cmap,orb_index,spin,v_max,o_mode):
     if not files:
         msg="no input found, normal termination"
         click.echo(msg)
@@ -1537,7 +1537,7 @@ def main(files,o_file,obj_name,iso_level, n_pts, padding, type,cmap,orb_index,sp
     i_files=files
     length=len(i_files)
 
-    if v_m is None:
+    if v_max is None:
         if type == "spin-m":
             v_max = 1.0
             v_min = -1.0
@@ -1550,7 +1550,9 @@ def main(files,o_file,obj_name,iso_level, n_pts, padding, type,cmap,orb_index,sp
             v_min, v_max = None, None
     else:
         # v_max is not None: v_max is Tupel (v_min, v_max)
-        v_min, v_max = v_m
+        v_min, v_max = v_max
+        v_min=float(v_min)
+        v_max=float(v_max)
 
     if iso_level is None:
         if type in ["spin-m", "esp"]:
