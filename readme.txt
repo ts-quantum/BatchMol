@@ -48,8 +48,9 @@ Usage: `python batchmol.py [FILES] [OPTIONS]`
 | `--cmap` | `-c` | `rainbow` | Colormap for ESP plot |
 | `--orb_index`| `-i` | `0` | Orbital index for MO plot |
 | `--spin` | `-s` | `0` | Alpha (0) or beta (1) spin |
-| `--v_max` | `-v` | `0.15` / `1` | Scalebar limits (v_min = -v_max) |
-| `--o_mode` | `-M` | `pov` | Mode: pov, bld (Multi), bld-one |
+| `--v_max` | `-v` | `0.15` / `1` | Scalebar limits (v_min = -v_max), 
+                                    Two values set custom limits (min max, e.g., -v -0.1 0.08)|
+| `--o_mode` | `-M` | `pov` | Mode: pov (default), bld (Multi), bld-one |
 
 ## Project Structure
 
