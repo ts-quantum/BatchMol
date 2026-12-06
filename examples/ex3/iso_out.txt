@@ -1,3 +1,9 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:971586fcf07653cae945b552ca3428ef050b344f32594b5751b1471b5919b126
-size 396
+# --- Processing of NICS calculations  ---
+--type nics-out       # Generate Rendering Output
+--nics_grid iso       # Bq probes on density isosurface 
+--qc_target nwchem    # Target computational backend
+-o iso_output         # Base name for outputs
+-M bld-one            # create Blender input
+--nics_type iso       # isotropic
+-v "-12 1"            # data range
+-c gist_stern         # colormap

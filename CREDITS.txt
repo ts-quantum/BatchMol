@@ -1,3 +1,81 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:06bc9c0f44f70d63066862975f136f2255c7ef839991b7c906d29bea00fdd51d
-size 3015
+============================================================
+BatchMol - Credits & Licenses
+============================================================
+
+BatchMol is a specialized command-line tool for high-throughput 
+analysis of quantum chemical data, including orbital phase 
+stabilization, ESP/NICS mapping, binary trajectory compilation 
+(.bdf), and batch property exports.
+
+This application is provided as open-source software. 
+It bundles several third-party libraries, each governed 
+by their own licenses:
+
+SCIENTIFIC COMPUTING & QUANTUM CHEMISTRY:
+------------------------------------------------------------
+1. PySCF (Apache License 2.0)
+   https://pyscf.org
+   (Used for electronic structure calculations and GTO handling)
+
+2. cclib (BSD 3-Clause License)
+   https://cclib.github.io
+   (Used for parsing quantum chemical log files)
+
+3. NumPy (BSD 3-Clause License)
+   https://numpy.org
+
+4. SciPy (BSD 3-Clause License)
+   https://scipy.org
+
+VISUALIZATION, GUI UTILITIES & EXPORT:
+------------------------------------------------------------
+5. PyVista & VTK (MIT / BSD 3-Clause License)
+   https://pyvista.org | https://vtk.org
+
+6. Matplotlib (PSF/BSD-compatible License)
+   https://matplotlib.org
+
+7. PySide6 / Qt for Python (GNU LGPL v3)
+   https://doc.qt.io/qtforpython-6/
+   (Used for color handling and Qt compatibility)
+
+CLI & SYSTEM UTILITIES:
+------------------------------------------------------------
+8. Click (BSD 3-Clause License)
+   https://click.palletsprojects.com
+   (Command-line interface provider)
+
+9. tqdm (MIT / MPL-2.0 License)
+   https://tqdm.github.io
+   (Progress bar integration)
+
+10. psutil (BSD 3-Clause License)
+    https://github.com/giampaolo/psutil
+    (System and memory diagnostics)
+
+------------------------------------------------------------
+DISTRIBUTION & SOURCE CODE:
+The source code for this application is available at:
+https://github.com/ts-quantum/BatchMol
+
+This software is distributed in the hope that it will be 
+useful, but WITHOUT ANY WARRANTY.
+============================================================
+
+## License Summary
+
+### This Project
+**BatchMol** is distributed under the **MIT License** (see the `LICENSE` file for details).
+
+### Third-Party Licenses
+This application bundles several third-party libraries. Their respective licenses 
+(MIT, BSD, Apache 2.0, PSF, GNU LGPL v3) are respected. In compliance with the 
+**GNU LGPL v3** (PySide6), the corresponding Qt libraries are dynamically linked 
+and may be replaced by the user in accordance with the LGPL terms.
+
+## Disclaimer
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, 
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE 
+AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, 
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,3 +1,62 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:01e677f53cf4cfcd1c0e6937e99fbbc98a96783b23a859829fc2f938e8c297df
-size 1403
+Title "TS"
+#nohup mpiexec -np 8 nwchem .nw > .out &
+echo
+start TS 
+
+memory 10000 mb
+
+permanent_dir ./ts
+scratch_dir   ./scr
+
+geometry
+  C          -0.00458020665678      0.00666645512130     -0.01662361969122
+  H           1.44310565010095     -0.05015093889793      0.02647776809268
+  C           2.35261922816241      0.00764533365067      1.15260400664325
+  C           1.88605053633116     -1.12893744435775      1.84006408025671
+  C           0.57474427046607     -1.58248637300645      1.77020179164887
+  C          -0.27026035641125     -1.13503777544962      0.76221787718040
+  H          -0.49863664196240      0.07001457916260     -0.97270243010889
+  H           0.06412441254682      0.96735905814072      0.46349074729189
+  H           1.93594538372743      0.97387020276145      1.37780506095133
+  H           3.41422959577233      0.06222225364209      0.97239376287772
+  H           2.60897941711991     -1.81181602110187      2.25195978760192
+  H           0.31991627445241     -2.48851263021075      2.28650262364774
+  H          -1.02737756364907     -1.82279669945445      0.42723854360760 
+end
+
+basis
+ * library 6-31G
+end
+
+dft
+ xc b3lyp
+end
+
+driver
+ MaxIter 250
+end
+
+task dft saddle ignore
+
+freq
+  temp 1 290 
+end
+
+task dft freq
+
+property
+ aimfile
+ moldenfile
+ molden_norm none
+end
+
+task dft property ignore
+
+mepgs
+  xyz ts.irc
+  OPTTOL 3e-5
+  MAXITER 50
+end
+
+task dft mepgs ignore
+

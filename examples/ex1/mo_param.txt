@@ -1,3 +1,6 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:1227f67a8613262dbd3f97d4e2e50fe579bc977b0a2505fb2f90604252ac0a60
-size 244
+# run using a sequence of *.molden files
+--type mo         # produces MO animation
+--o_file homo     # output file homo.inc
+--obj_name homo   # molecule object name in homo.inc
+--orb_index 18    # HOMO
+--o_mode pov      # writes POV-Ray output

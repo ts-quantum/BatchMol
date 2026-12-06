@@ -1,3 +1,8 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:0d5278ea69ff7c5b5f234744f134187a6df58536759738823143fd28730fafdf
-size 263
+MolAlign 1.5 (C) 2026 Dr. Tobias Schulz
+Batch Processing Log
+============================
+
+Input files: ('ts1.irc_IRC_Full_trj.xyz',)
+  -> Reversed trajectory for: ts1.irc_IRC_Full_trj.xyz
+xyz data written as: radical.xyz
+Batch template created: radical_split.py

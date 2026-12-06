@@ -1,3 +1,61 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e0090e469eb8ee6301df7fdb2df19148a8756a2b4b5d7e7fc121b8fb8749249e
-size 931
+Title "TS"
+#nohup mpiexec -np 8 nwchem .nw > .out &
+echo
+start TS 
+
+memory 10000 mb
+
+permanent_dir ./ts
+scratch_dir   ./scr
+
+geometry
+ C     0.980270     1.316468     0.013841
+ C    -0.468930     1.189629     0.069553
+ C    -1.119406    -0.015047     0.131958
+ C    -0.437001    -1.245738    -0.092153
+ N     0.872832    -1.308499    -0.185337
+ H     1.282011     0.073563    -0.386696
+ H     1.269561     2.302026    -0.384799
+ H     1.499680     1.201125     0.973729
+ H     1.244373    -2.179040    -0.570550
+ H    -1.050213    -2.125694    -0.291798
+ H    -2.196442    -0.048354     0.117601
+ H    -1.092680     2.068036    -0.083538
+end
+
+basis
+ * library 6-31G
+end
+
+dft
+ xc b3lyp
+end
+
+driver
+ MaxIter 250
+end
+
+task dft saddle ignore
+
+freq
+  temp 1 290 
+end
+
+task dft freq
+
+property
+ aimfile
+ moldenfile
+ molden_norm none
+end
+
+task dft property ignore
+
+mepgs
+  xyz ts.irc
+  OPTTOL 3e-5
+  MAXITER 50
+end
+
+task dft mepgs ignore
+

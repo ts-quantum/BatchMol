@@ -1,3 +1,9 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:bb54149d695f8bce0724d89f6ceb148eccb39bc74a9fd0e8fc83e040f65bd315
-size 413
+# --- ORBVISTA HIGH-THROUGHPUT CONFIGURATION ---
+--type nics-out       # generate output
+--nics_grid bq_zmat   # nics grid mode single bq points
+--qc_target nwchem    # Target computational backend
+-o dumbbell           # Base name for outputs
+--nics_type dumbbell  # Tensor representation
+--scale 0.5           # Tensor Size
+-M bld-one            # Blender one-file output
+-v "-31 11"           # Scalebar range

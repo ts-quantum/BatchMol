@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:06c88dbb4b13757d76b5e788da5962baf4e35844d04aaa02cefe174c631ec252
-size 342
+# --- NICS Points on Iso Surface  ---
+--type nics-inp       # Generate the input grids
+--nics_grid iso       # place Bq probes on density isosurface 
+-l 0.004              # iso level
+--nics_pts 100        # number of Bq Points on iso surface
+--qc_target nwchem    # Target computational backend
+-o iso_input          # Base name for outputs

@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:7c3df9716d29e950cb0d2f5066a4a57b90901e790d6ae878869b0139f42e0c12
-size 427
+# --- ORBVISTA HIGH-THROUGHPUT CONFIGURATION ---
+--type nics-inp       # Generate the input grids
+--nics_grid bq_zmat   # nics grid mode single bq points
+--qc_target nwchem    # Target computational backend
+-o bq_zmat_output     # Base name for outputs
+## Bq Reference Pts and Parameters
+--zmat_pts="[[5, 3, 4, 1.48913, 32.85197, -179.00000], [3, 5, 4, 1.90000, 45.00000, 110.00000], [3, 5, 4, 2.00000, 50.00000, -130.00000]]"
